@@ -183,9 +183,8 @@ html{scroll-behavior:smooth}
 .about{background:var(--cream);color:var(--ink-wine)}
 .about-in{max-width:1080px;margin:0 auto;display:grid;gap:clamp(24px,4vw,48px);align-items:start;text-align:left}
 .about-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:28px;background:#0C070A}
-.about .eyebrow{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
-.about h2{font-size:clamp(40px,10vw,76px)}
-.reg-list{margin:clamp(20px,3vw,28px) 0 0;padding:0;list-style:none}
+.about h2{margin:0 0 clamp(16px,2.4vw,24px);font-size:clamp(40px,10vw,76px)}
+.reg-list{margin:0;padding:0;list-style:none}
 .reg-list li{position:relative;padding:14px 0 14px 24px;border-top:1px solid rgba(58,15,20,.14);font-size:17px;line-height:1.45;color:rgba(58,15,20,.9)}
 .reg-list b{display:block;font-size:18px;font-weight:800;line-height:1.35;color:var(--ink-wine)}
 .reg-list span{display:block;margin-top:2px;font-size:16px;line-height:1.45;color:rgba(58,15,20,.82)}
@@ -336,10 +335,11 @@ h1 span,.what h2 span,.months h2 span,.month-title,.week-n{background:var(--foil
 
 <section class="blk about" id="lili" aria-labelledby="lili-h">
   <div class="about-in">
-    <img class="about-photo" src="img/lili-about.jpg" alt="Лиля Миразимова" width="853" height="1280" loading="lazy">
-    <div class="about-text">
-      <p class="eyebrow">Обо мне</p>
+    <div class="about-side">
       <h2 id="lili-h">Я — Лиля <span>Миразимова</span></h2>
+      <img class="about-photo" src="img/lili-about.jpg" alt="Лиля Миразимова" width="853" height="1280" loading="lazy">
+    </div>
+    <div class="about-text">
       <ul class="reg-list">
         <li><b>Психолог, работаю в КПТ</b> <span>диплом «Практическая психология», 1&nbsp;300 учебных часов</span></li>
         <li><b>Магистр педагогического образования</b> <span>2017, направление раннего развития детей</span></li>
