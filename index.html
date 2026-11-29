@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Между нами: закрытый клуб Лили Миразимовой</title>
+<meta name="description" content="Закрытый клуб Лили Миразимовой, психолога и поэта, для женщин, которые всё понимают головой, но пока не получается жить для себя.">
+<!-- ПЕРЕД ПУБЛИКАЦИЕЙ удалить следующую строку: пока страница закрыта от поисковиков -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#1C0E10">
+<link rel="preload" href="fonts/CormorantGaramond-cyrillic-500-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Manrope-cyrillic-400-700.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Cormorant Garamond";font-weight:500 700;font-display:swap;src:url(fonts/CormorantGaramond-cyrillic-500-700.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Cormorant Garamond";font-weight:500 700;font-display:swap;src:url(fonts/CormorantGaramond-latin-500-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Manrope";font-weight:400 700;font-display:swap;src:url(fonts/Manrope-cyrillic-400-700.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Manrope";font-weight:400 700;font-display:swap;src:url(fonts/Manrope-latin-400-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  /* цвета Лили: кремовый, персик, розовый, красный; фон первого экрана глубокий винный */
+  --night:#1C0E10; --cream:#FEF9F6; --peach:#FCD19C; --pink:#F6B7A8; --ink-wine:#3A0F14; --red:#8B0014; --red-bright:#D31A31; --red-dark:#2A0309;
+  --display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --body:"Manrope","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--cream);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--peach);outline-offset:4px;border-radius:12px}
+.skip{position:absolute;left:12px;top:-64px;z-index:100;background:var(--peach);color:var(--ink-wine);padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+
+/* ===== первый экран ===== */
+.hero{position:relative;min-height:calc(100vh - 56px);min-height:calc(100svh - 56px);display:flex;align-items:flex-end;overflow:hidden;isolation:isolate;
+  padding:32px 20px 40px;background:var(--night);border-radius:0 0 40px 40px}
+
+/* фото Лили: ложится само, когда файл есть */
+.bg{position:absolute;inset:0;z-index:-1}
+.bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,60% 22%);opacity:0;transition:opacity .7s ease}
+.bg img.on{opacity:1}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,14,16,.22) 0%,rgba(28,14,16,.15) 26%,rgba(28,14,16,.8) 62%,rgba(28,14,16,.97) 100%)}
+
+.offer{position:relative;z-index:2;width:100%;max-width:640px;display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.from{margin:0 0 10px;font-size:clamp(16px,4.2vw,20px);font-weight:500;color:rgba(254,249,246,.82)}
+h1{margin:0 0 clamp(14px,2.2vh,22px);font-family:var(--display);font-weight:700;font-size:clamp(58px,19vw,92px);line-height:.88;letter-spacing:.01em;text-transform:uppercase;color:var(--cream)}
+h1 span{display:block;color:var(--red-bright)}
+.sub{margin:0 0 clamp(22px,3.4vh,32px);max-width:15em;font-family:var(--display);font-weight:600;font-size:clamp(25px,7vw,34px);line-height:1.3;color:rgba(254,249,246,.96);text-wrap:balance}
+.text{margin:0 0 clamp(20px,3vh,30px);max-width:34em;font-size:clamp(16px,4.2vw,20px);line-height:1.5;color:rgba(254,249,246,.88)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:18px clamp(28px,4vw,46px);border-radius:22px;background:var(--red);color:var(--cream);font-family:var(--body);font-weight:800;font-size:15px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;box-shadow:0 12px 28px -14px rgba(0,0,0,.7);transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+.btn:active{transform:none}
+.note{margin:14px 0 0;font-size:14px;line-height:1.45;color:rgba(254,249,246,.7)}
+
+/* переход на второй экран: вырез в нижней кромке и круглая кнопка */
+html{scroll-behavior:smooth}
+.hero-wrap{position:relative;z-index:3}
+.hero{padding-bottom:64px}
+.hero-shape{filter:drop-shadow(0 14px 14px rgba(58,15,20,.17))}
+.hero{-webkit-mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 43' preserveAspectRatio='none'%3E%3Cpath d='M0 37C55 37 70 1 125 1S195 37 250 37V43H0Z'/%3E%3C/svg%3E");mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 250 43' preserveAspectRatio='none'%3E%3Cpath d='M0 37C55 37 70 1 125 1S195 37 250 37V43H0Z'/%3E%3C/svg%3E");-webkit-mask-size:100% 100%,168px 29px;mask-size:100% 100%,168px 29px;-webkit-mask-position:0 0,50% calc(100% + 4px);mask-position:0 0,50% calc(100% + 4px);-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:source-out;mask-composite:subtract}
+.scroll{position:absolute;left:50%;bottom:-70px;z-index:5;width:76px;height:76px;margin-left:-38px;display:grid;place-items:center;border-radius:50%;background:var(--red);color:var(--cream);text-decoration:none;transition:transform .2s}
+.scroll:hover{transform:translateY(3px)}
+.scroll svg{animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll svg{animation:none}.scroll{transition:none}}
+/* второй экран: светлый фон */
+.hero{z-index:2}
+.what{position:relative;isolation:isolate;margin-top:-40px;padding:164px 20px 72px;color:var(--ink-wine);text-align:center;background:var(--cream)}
+.what .lead{max-width:36em;margin:0 auto clamp(26px,4vw,38px)}
+.chips{display:grid;grid-template-columns:repeat(3,auto);justify-content:center;gap:clamp(6px,1.8vw,12px);list-style:none;margin:0 auto clamp(30px,5vw,48px);padding:0}
+.chips li{padding:10px clamp(7px,1.9vw,22px);border:1px solid var(--red);border-radius:999px;font-size:clamp(11px,2.9vw,14px);font-weight:700;letter-spacing:clamp(.01em,.45vw,.1em);text-align:center;white-space:nowrap;text-transform:uppercase;color:var(--cream);background:var(--red)}
+.cap{max-width:34em;margin:0 auto 16px;font-size:15px;line-height:1.5;color:rgba(58,15,20,.78)}
+.video{position:relative;max-width:980px;margin:0 auto;aspect-ratio:16/9;border-radius:28px;overflow:hidden;background:var(--red)}
+.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.video .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:linear-gradient(135deg,rgba(254,249,246,.06),rgba(254,249,246,.13))}
+.play{display:grid;place-items:center;width:76px;height:76px;border-radius:50%;background:var(--cream);color:var(--red);padding-left:4px}
+.phl{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(254,249,246,.8)}
+.what h2{margin:0 0 clamp(18px,2.6vw,26px);font-family:var(--display);font-weight:700;font-size:clamp(30px,10.4vw,100px);line-height:1.02;letter-spacing:.01em;color:var(--ink-wine);text-wrap:balance}
+.what h2 span{white-space:nowrap;text-transform:uppercase;color:var(--red)}
+
+@media(min-width:760px){.hero{padding:32px 48px 56px}.what{padding:184px 48px 96px}}
+@media(min-width:1200px){.hero{padding:32px 72px 64px}.what{padding:204px 72px 112px}}
+
+/* третий экран: расписание месяца, тёмный фон со сценой */
+.months{--secpad:20px;position:relative;isolation:isolate;padding:72px var(--secpad) 88px;background:#0C070A;color:var(--cream);text-align:center}
+.months-photo{height:clamp(320px,96vw,560px);margin:clamp(16px,3vw,28px) calc(-1 * var(--secpad)) clamp(20px,3vw,32px);background:linear-gradient(180deg,#0C070A 0%,rgba(12,7,10,.2) 24%,rgba(12,7,10,.2) 68%,#0C070A 100%),url(img/lili-stage.jpg) 54% 38%/cover no-repeat}
+.months h2{margin:0 0 clamp(18px,2.6vw,26px);font-family:var(--display);font-weight:700;font-size:clamp(30px,10.4vw,100px);line-height:1.05;letter-spacing:.01em;text-wrap:balance}
+.months .intro b{font-weight:800;color:var(--cream)}
+.months .intro{max-width:32em;margin:0 auto;font-size:clamp(16px,4.2vw,19px);line-height:1.55;color:rgba(254,249,246,.9)}
+.month{max-width:1040px;margin:0 auto;text-align:left}
+.month-head{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:clamp(20px,3vw,30px);text-align:center}
+.month-tag{padding:8px 18px;border-radius:999px;background:var(--red);color:var(--cream);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.month-title{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(25px,9.2vw,64px);line-height:1.15;white-space:nowrap;color:var(--cream)}
+.month .month-title{background:none;-webkit-text-fill-color:var(--cream);color:var(--cream)}
+.month-sub{max-width:28em;margin:0;font-size:16px;line-height:1.55;color:rgba(254,249,246,.86)}
+.weeks{display:grid;gap:14px;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
+.week{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:20px 22px;border-radius:24px;background:rgba(12,7,10,.62);border:1px solid rgba(254,249,246,.18)}
+.week-n{grid-row:1 / span 2;align-self:start;font-variant-numeric:lining-nums;font-family:var(--display);font-weight:700;font-size:44px;line-height:1;color:var(--red-bright)}
+.week p b{font-weight:800;color:var(--cream)}
+.week h3{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(22px,5.4vw,26px);line-height:1.2;color:var(--cream)}
+.week p{margin:0;font-size:15px;line-height:1.55;color:rgba(254,249,246,.84)}
+.months-end{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:clamp(28px,4vw,44px)}
+.months-end .rec{margin:0 0 clamp(18px,2.4vw,24px);font-size:clamp(16px,4.2vw,18px);color:rgba(254,249,246,.9)}
+@media(min-width:760px){.months{--secpad:48px;padding:96px var(--secpad) 112px}.weeks{grid-template-columns:repeat(2,1fr);gap:18px}}
+@media(min-width:1100px){.months{--secpad:72px;padding:112px var(--secpad) 128px}.weeks{grid-template-columns:repeat(4,1fr)}.week{grid-template-columns:1fr;gap:10px;padding:26px 24px}.week-n{grid-row:auto}}
+/* телефон */
+@media(max-width:899px){
+  /* лицо сверху, оффер под ним: текст не заходит на лицо */
+  .hero{--photoH:max(280px,46svh,80vw);padding-top:calc(var(--photoH) - 28px);padding-bottom:52px}
+  .bg{inset:0 0 auto 0;height:var(--photoH);overflow:hidden}
+  .bg::after{background:linear-gradient(180deg,rgba(28,14,16,.1) 0%,rgba(28,14,16,0) 72%,rgba(28,14,16,.55) 90%,var(--night) 100%)}
+  .btn{width:100%;padding:18px 20px}
+  .offer{max-width:none;align-items:center;text-align:center}
+  .sub{margin-left:auto;margin-right:auto}
+}
+@media(max-width:340px){.chips li{padding:9px 5px;letter-spacing:0}.chips{gap:5px}}
+/* планшет вертикально: чуть крупнее */
+@media(min-width:760px) and (max-width:899px){
+  .offer{max-width:560px}
+  .btn{width:auto}
+}
+/* ПК и планшет горизонтально: текст слева, лицо справа */
+@media(min-width:900px){
+  .hero{align-items:center}
+  /* лицо справа целиком, слева тёмное поле под текст */
+  .bg img{inset:0 0 0 auto;width:62%;-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 32%);mask-image:linear-gradient(90deg,transparent 0%,#000 32%)}
+  .bg::after{background:linear-gradient(90deg,rgba(28,14,16,.9) 0%,rgba(28,14,16,.5) 30%,rgba(28,14,16,0) 55%)}
+  h1{font-size:clamp(86px,10.4vw,170px);line-height:.86}
+  .sub{font-size:clamp(28px,2.6vw,42px)}
+  .from{font-size:20px}
+  .text{font-size:clamp(17px,1.35vw,21px)}
+  .offer{max-width:min(700px,50vw)}
+}
+@media(min-width:900px) and (max-height:780px){
+  h1{font-size:clamp(72px,9vw,130px)}
+  .sub{font-size:clamp(24px,2.2vw,32px)}
+}
+@media(prefers-reduced-motion:reduce){.btn,.bg img{transition:none}}
+
+.pass{--ink:#2A1608;position:relative;width:100%;max-width:440px;margin:0 0 clamp(18px,2.6vh,22px);padding:22px 24px 20px;border-radius:18px;color:var(--ink);text-align:center;background:radial-gradient(120% 90% at 18% 0%,rgba(255,255,255,.5),transparent 55%),linear-gradient(135deg,#F3D58A 0%,#E4BC63 30%,#F8E6B0 50%,#D6AC58 74%,#E8C56F 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.pass::before{content:"";position:absolute;inset:6px;border:1px solid rgba(90,58,10,.55);border-radius:13px;pointer-events:none}
+.pass[hidden]{display:none}
+.pass-label{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.pass-price{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:0;font-family:var(--body);font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
+.pass-price b{font-size:clamp(42px,12vw,52px);font-weight:800;line-height:1.1;letter-spacing:-.01em}
+.pass-price em{font-style:normal;font-size:clamp(20px,5.6vw,24px);font-weight:800}
+.pass-old{margin:2px 0 0;font-size:14px;font-weight:600;color:rgba(42,22,8,.72)}
+.pass-lock{margin:8px 0 0;font-size:15px;font-weight:600;line-height:1.5;color:var(--ink)}
+.pass-stats{display:grid;grid-template-columns:1fr 1fr;margin:14px 0 0;padding:10px 0;border-top:1px solid rgba(42,22,8,.55);border-bottom:1px solid rgba(42,22,8,.55)}
+.pass-stats>div+div{border-left:1px solid rgba(42,22,8,.4)}
+.pass-stats dt{margin:0 0 2px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(42,22,8,.78)}
+.pass-stats dd{margin:0;font-size:21px;font-weight:800;line-height:1.25;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+@media(min-width:900px){.pass{text-align:left}.pass-price{justify-content:flex-start}.pass-stats>div+div{padding-left:18px}}
+/* золотая кнопка, когда действует пропуск */
+.btn.gold{background:linear-gradient(115deg,#E2B85C 0%,#F2D78F 28%,#FBEBB8 50%,#EDCB78 74%,#E0B65A 100%);background-size:240% 100%;color:#2A1608;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(60,35,5,.3),0 0 22px -2px rgba(240,207,134,.45);animation:foil 8s ease-in-out infinite alternate,glow 3s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(60,35,5,.3),0 0 16px -2px rgba(240,207,134,.32)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(60,35,5,.3),0 0 32px 0 rgba(240,207,134,.62)}}
+
+/* ===== общий ритм блоков: светлый, тёмный, персиковый ===== */
+:root{--peach-soft:#FBE6CC}
+.blk{--secpad:20px;padding:72px var(--secpad) 88px;text-align:center}
+.blk h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(44px,12vw,100px);line-height:1.05;letter-spacing:.01em;text-wrap:balance}
+.blk h2 span{background:var(--foil-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+@media(min-width:760px){.blk{--secpad:48px;padding:96px var(--secpad) 112px}}
+@media(min-width:1100px){.blk{--secpad:72px;padding:112px var(--secpad) 128px}}
+/* для кого: персиковый */
+.forwhom{background:var(--peach-soft);color:var(--ink-wine)}
+.fw-list{max-width:760px;margin:clamp(28px,4vw,44px) auto 0;padding:0;list-style:none;text-align:left}
+.fw-list li{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;padding:18px 0;border-top:1px solid rgba(58,15,20,.2);font-size:clamp(18px,4.8vw,22px);font-weight:500;line-height:1.45}
+.fw-list li:last-child{border-bottom:1px solid rgba(58,15,20,.2)}
+.fw-mark{display:grid;place-items:center;width:28px;height:28px;margin-top:2px;border-radius:50%;background:var(--foil);color:var(--cream)}
+/* как вступить: тёмный */
+.how{background:#1C0E10;color:var(--cream)}
+.steps{max-width:1040px;margin:clamp(28px,4vw,48px) auto 0;padding:0;list-style:none;display:grid;gap:14px;text-align:left}
+.step{padding:22px 22px 24px;border-radius:24px;background:rgba(254,249,246,.06);border:1px solid rgba(254,249,246,.16)}
+.step-n{display:block;margin-bottom:6px;font-family:var(--display);font-weight:700;font-size:56px;line-height:1;font-variant-numeric:lining-nums;background:var(--foil-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.step h3{margin:0 0 6px;font-family:var(--display);font-weight:700;font-size:clamp(24px,6vw,30px);line-height:1.2}
+.step p{margin:0;font-size:16px;line-height:1.55;color:rgba(254,249,246,.84)}
+.how-cta{display:flex;flex-direction:column;align-items:center;margin-top:clamp(28px,4vw,44px)}
+@media(min-width:900px){.steps{grid-template-columns:repeat(3,1fr);gap:18px}}
+/* о Лиле: светлый */
+.about{background:var(--cream);color:var(--ink-wine)}
+.about-in{max-width:1080px;margin:0 auto;display:grid;gap:clamp(24px,4vw,48px);align-items:start;text-align:left}
+.about-photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:28px;background:#0C070A}
+.about .eyebrow{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.about h2{font-size:clamp(40px,10vw,76px)}
+.reg-list{margin:clamp(20px,3vw,28px) 0 0;padding:0;list-style:none}
+.reg-list li{position:relative;padding:14px 0 14px 24px;border-top:1px solid rgba(58,15,20,.14);font-size:17px;line-height:1.45;color:rgba(58,15,20,.9)}
+.reg-list b{display:block;font-size:18px;font-weight:800;line-height:1.35;color:var(--ink-wine)}
+.reg-list span{display:block;margin-top:2px;font-size:16px;line-height:1.45;color:rgba(58,15,20,.82)}
+.reg-list li:last-child{border-bottom:1px solid rgba(58,15,20,.14)}
+.reg-list li::before{content:"";position:absolute;left:2px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--foil)}
+@media(min-width:900px){.about-in{grid-template-columns:minmax(0,400px) 1fr}.about-photo{position:sticky;top:24px}}
+/* вопросы: персиковый */
+.faq{background:var(--peach-soft);color:var(--ink-wine)}
+.faq-list{max-width:760px;margin:clamp(28px,4vw,44px) auto 0;text-align:left}
+.faq details{border-top:1px solid rgba(58,15,20,.2)}
+.faq details:last-child{border-bottom:1px solid rgba(58,15,20,.2)}
+.faq summary{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;list-style:none;cursor:pointer;font-family:var(--display);font-weight:700;font-size:clamp(22px,5.6vw,28px);line-height:1.25}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--foil);color:var(--cream);font-family:var(--body);font-weight:700;font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:0 0 20px;font-size:17px;line-height:1.6;color:rgba(58,15,20,.88)}
+/* финал: тёмный с золотом */
+.final{background:#0C070A;color:var(--cream)}
+.final .pass{margin:clamp(24px,4vw,36px) auto clamp(18px,2.6vh,22px)}
+.final-cta{display:flex;flex-direction:column;align-items:center}
+
+/* задать вопрос (внизу вопросов и ответов) */
+.ask{max-width:760px;margin:clamp(24px,3.4vw,36px) auto 0;padding:24px;border-radius:24px;background:var(--cream);border:1px solid rgba(139,0,20,.18);display:grid;gap:16px;align-items:center;text-align:left}
+.ask h3{margin:0 0 4px;font-family:var(--display);font-weight:700;font-size:clamp(26px,6.4vw,34px);line-height:1.15;color:var(--ink-wine)}
+.ask p{margin:0;font-size:16px;line-height:1.5;color:rgba(58,15,20,.84)}
+@media(min-width:760px){.ask{grid-template-columns:1fr auto;padding:26px 30px}}
+/* подвал */
+.foot{background:#1C0E10;color:rgba(254,249,246,.82);border-top:1px solid rgba(240,207,134,.35)}
+.foot-in{max-width:1080px;margin:0 auto;padding:48px 20px 28px;display:grid;gap:28px}
+.foot-logo{margin:0;font-family:var(--display);font-weight:700;font-size:34px;line-height:1;letter-spacing:.06em;text-transform:uppercase;color:var(--cream)}
+.foot-sub{margin:8px 0 0;font-size:15px;color:rgba(254,249,246,.72)}
+.foot-nav ul,.foot-legal ul{margin:0;padding:0;list-style:none}
+.foot-nav ul{display:grid;gap:10px}
+.foot a{color:inherit;text-decoration:none}
+.foot-nav a{font-size:16px;font-weight:600}
+.foot a:hover{color:var(--peach)}
+.foot-ask p{margin:0 0 10px;font-size:15px;color:rgba(254,249,246,.72)}
+.foot-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border:1px solid var(--peach);border-radius:16px;font-size:14px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--peach)!important}
+.foot-btn:hover{background:rgba(252,209,156,.12)}
+.foot-legal{max-width:1080px;margin:0 auto;padding:20px 20px 32px;border-top:1px solid rgba(254,249,246,.14);display:grid;gap:12px;font-size:14px;color:rgba(254,249,246,.66)}
+.foot-legal p{margin:0}
+.foot-legal ul{display:flex;flex-wrap:wrap;gap:6px 20px}
+@media(min-width:900px){.foot-in{grid-template-columns:1.2fr 1fr 1fr;padding:64px 72px 36px;align-items:start}.foot-legal{padding:22px 72px 36px;display:flex;justify-content:space-between;align-items:center}}
+/* красная «фольга»: перелив как у золота */
+:root{--foil:linear-gradient(115deg,#6C0010 0%,#9C0E24 20%,#CC2E44 42%,#A71129 62%,#7A0016 82%,#5E000E 100%);--foil-text:linear-gradient(105deg,#B3132A 0%,#E8465D 38%,#C41B33 62%,#A00F25 100%)}
+.btn,.scroll,.month-tag,.chips li,.video{background:var(--foil);background-size:240% 100%;background-position:0% 50%;border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.25)}
+.btn,.scroll{animation:foil 8s ease-in-out infinite alternate}
+.btn:hover{filter:brightness(1.08)}
+@keyframes foil{from{background-position:0% 50%}to{background-position:100% 50%}}
+h1 span,.what h2 span,.months h2 span,.month-title,.week-n{background:var(--foil-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+@media(prefers-reduced-motion:reduce){.btn,.scroll,.btn.gold{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержимому</a>
+
+<div class="hero-wrap">
+<div class="hero-shape">
+<section class="hero" aria-label="Между нами">
+  <div class="bg" id="bg" aria-hidden="true"></div>
+
+  <main id="main" class="offer">
+    <p class="from">Привет, я Лиля. Мой закрытый клуб</p>
+    <h1>Между <span>нами</span></h1>
+    <p class="sub">Как перестать быть сильной для всех и вернуть себе себя</p>
+    <section class="pass" aria-label="Золотой пропуск основательницы" hidden>
+      <p class="pass-label">Золотой пропуск основательницы</p>
+      <p class="pass-price"><b class="p-new"></b><em>/&nbsp;мес.</em></p>
+      <p class="pass-old">Цена для всех <span class="p-old"></span></p>
+      <p class="pass-lock">Цена остаётся твоей, пока ты в клубе</p>
+      <dl class="pass-stats">
+        <div><dt>Занято мест</dt><dd class="p-left"></dd></div>
+        <div><dt>До конца</dt><dd class="p-timer"></dd></div>
+      </dl>
+    </section>
+    <a class="btn" data-cta="join" href="#join">Вступить в клуб</a>
+    <p class="note">1&nbsp;990&nbsp;₽ в месяц. Оплата и доступ через Telegram.</p>
+  </main>
+</section>
+</div>
+<a class="scroll" href="#about" aria-label="Перейти к следующему разделу">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M6 5.5l6 6 6-6M6 12.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+</div>
+
+<section class="what" id="about" aria-labelledby="what-h">
+  <h2 id="what-h">Что такое «<span>Между нами</span>»?</h2>
+  <p class="lead">Это мой закрытый клуб для женщин, которые всё понимают головой, но пока не получается жить для себя. Я психолог и поэт. Здесь ты учишься слышать свои желания и замечать, где соглашаешься на автомате, хотя не хотела. Без гонки и обязательных заданий.</p>
+  <ul class="chips" aria-label="Темы клуба">
+    <li>#Отношения</li><li>#Одиночество</li><li>#Границы</li><li>#Тревога</li><li>#Желания</li><li>#Кто&nbsp;я</li>
+  </ul>
+  <p class="cap">Фрагмент: я читаю стихотворение и рассказываю, как с этим работать</p>
+  <div class="video" id="video">
+    <div class="ph" role="img" aria-label="Здесь будет видео-фрагмент">
+      <span class="play"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+      <span class="phl">Видео-фрагмент</span>
+    </div>
+  </div>
+</section>
+
+<section class="months" id="months" aria-labelledby="months-h">
+  <h2 id="months-h">Каждый месяц — <span>новая тема</span></h2>
+  <p class="intro"><b>Мои видеоподкасты, психологические практики, интересные активности и закрытое женское сообщество.</b> Здесь можно разбираться в себе, знакомиться, смеяться, открывать новые увлечения и делать свою жизнь чуть больше своей.</p>
+  <div class="months-photo" role="img" aria-label="Лиля на сцене перед залом с огнями телефонов"></div>
+  <div class="month">
+    <div class="month-head">
+      <span class="month-tag">Первый месяц и первая тема</span>
+      <h3 class="month-title">«А если я попробую?»</h3>
+      <p class="month-sub">Месяц, в котором мы тренируем навык действовать, несмотря на сомнения.</p>
+    </div>
+    <ol class="weeks">
+      <li class="week"><span class="week-n" aria-hidden="true">1</span><h3>Чего мне вообще хочется?</h3><p>Мой <b>видеоподкаст</b> о желаниях и привычке откладывать своё. <b>Практика</b> «Карта маленьких смелостей» и знакомство в <b>чате</b>.</p></li>
+      <li class="week"><span class="week-n" aria-hidden="true">2</span><h3>А что обо мне подумают?</h3><p>Я расскажу, как отличать реальное событие от своей интерпретации. <b>Практика</b> на наблюдение за своими мыслями и <b>разговор</b> о неловких ситуациях.</p></li>
+      <li class="week"><span class="week-n" aria-hidden="true">3</span><h3>Разрешаю себе попробовать</h3><p>Мой <b>видеоподкаст</b> о публичности и новых начинаниях. Маленький шаг к делу, которое давно интересует: творчество, спорт, учёба, новый маршрут.</p></li>
+      <li class="week"><span class="week-n" aria-hidden="true">4</span><h3>Я попробовала. Что дальше?</h3><p>Почему не каждое начинание должно стать достижением. Что понравилось, что хочется повторить, и <b>рубрика</b> «Сегодня я решилась».</p></li>
+    </ol>
+    <div class="months-end">
+      <p class="rec">Всё в записи, смотришь, когда удобно.</p>
+      <a class="btn" data-cta="join" href="#join">Вступить в клуб</a>
+      <p class="note">1&nbsp;990&nbsp;₽ в месяц. Оплата и доступ через Telegram.</p>
+    </div>
+  </div>
+</section>
+
+<section class="blk forwhom" id="for" aria-labelledby="for-h">
+  <h2 id="for-h">Клуб для тебя, <span>если</span></h2>
+  <ul class="fw-list">
+    <li><span class="fw-mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ты всё понимаешь головой, но жить для себя пока не получается</span></li>
+    <li><span class="fw-mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ты привыкла быть сильной для всех и устала</span></li>
+    <li><span class="fw-mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ты соглашаешься на автомате, хотя не хотела</span></li>
+    <li><span class="fw-mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Ты хочешь вернуть себе себя, но не знаешь, с чего начать</span></li>
+    <li><span class="fw-mark"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Тебе не хватает женщин, рядом с которыми можно быть собой</span></li>
+  </ul>
+</section>
+
+<section class="blk how" id="how" aria-labelledby="how-h">
+  <h2 id="how-h">Как <span>вступить</span></h2>
+  <ol class="steps">
+    <li class="step"><span class="step-n" aria-hidden="true">1</span><h3>Нажми на кнопку</h3><p>Она откроет бота в Telegram.</p></li>
+    <li class="step"><span class="step-n" aria-hidden="true">2</span><h3>Оплати в боте</h3><p>Оплата и доступ идут через Telegram.</p></li>
+    <li class="step"><span class="step-n" aria-hidden="true">3</span><h3>Заходи в клуб</h3><p>Закрытое сообщество и первая тема месяца: «А если я попробую?».</p></li>
+  </ol>
+  <div class="how-cta">
+    <a class="btn" data-cta="join" href="#join">Вступить в клуб</a>
+    <p class="note">1&nbsp;990&nbsp;₽ в месяц. Оплата и доступ через Telegram.</p>
+  </div>
+</section>
+
+<section class="blk about" id="lili" aria-labelledby="lili-h">
+  <div class="about-in">
+    <img class="about-photo" src="img/lili-about.jpg" alt="Лиля Миразимова" width="853" height="1280" loading="lazy">
+    <div class="about-text">
+      <p class="eyebrow">Обо мне</p>
+      <h2 id="lili-h">Я — Лиля <span>Миразимова</span></h2>
+      <ul class="reg-list">
+        <li><b>Психолог, работаю в КПТ</b> <span>диплом «Практическая психология», 1&nbsp;300 учебных часов</span></li>
+        <li><b>Магистр педагогического образования</b> <span>2017, направление раннего развития детей</span></li>
+        <li><b>Обучаюсь КПТ в Институте SMART</b> <span>продолжаю профессиональное обучение в когнитивно-поведенческой терапии</span></li>
+        <li><b>Шесть лет работала с детьми</b> <span>изучала развитие и особенности детской психики</span></li>
+        <li><b>Автор сборника стихов</b> <span>он продаётся в Ozon, Читай-городе и Буквоеде</span></li>
+        <li><b>Выступаю со своими стихами</b> <span>на концертах и вечерах</span></li>
+        <li><b>428 тысяч подписчиков</b> <span>читают мои стихи в Instagram</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="blk faq" id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Вопросы и <span>ответы</span></h2>
+  <div class="faq-list">
+    <details><summary>Сколько стоит клуб?</summary><p>Цена для всех 1&nbsp;990&nbsp;₽ в месяц. Золотой пропуск закрепляет более низкую цену за тобой, пока ты в клубе. Он заканчивается, когда разойдутся все места или выйдет время.</p></details>
+    <details><summary>Нужно ли быть онлайн в определённое время?</summary><p>Нет. Прямых эфиров нет: всё в записи, смотришь, когда удобно.</p></details>
+    <details><summary>Есть ли обязательные задания?</summary><p>Нет. Практики лёгкие, делаешь их в своём темпе. В клубе нет гонки и соревнований.</p></details>
+    <details><summary>Как вступить и оплатить?</summary><p>Нажимаешь кнопку, открывается бот в Telegram. Оплата и доступ идут через Telegram.</p></details>
+    <details><summary>Что будет в первый месяц?</summary><p>Тема первого месяца «А если я попробую?». Четыре недели: желания, страх оценки, первый шаг и итоги.</p></details>
+    <details><summary>Что делаю я в клубе?</summary><p>Записываю видеоподкасты и практики. В закрытом чате читаю истории участниц и отвечаю лично.</p></details>
+  </div>
+  <div class="ask">
+    <div>
+      <h3>Остались вопросы?</h3>
+      <p>Напиши мне в Telegram, отвечу.</p>
+    </div>
+    <a class="btn" href="#" data-link="ask">Задать вопрос</a>
+  </div>
+</section>
+
+<section class="blk final" id="join" aria-labelledby="final-h">
+  <h2 id="final-h">Присоединяйся к <span>клубу</span></h2>
+  <section class="pass" aria-label="Золотой пропуск основательницы" hidden>
+      <p class="pass-label">Золотой пропуск основательницы</p>
+      <p class="pass-price"><b class="p-new"></b><em>/&nbsp;мес.</em></p>
+      <p class="pass-old">Цена для всех <span class="p-old"></span></p>
+      <p class="pass-lock">Цена остаётся твоей, пока ты в клубе</p>
+      <dl class="pass-stats">
+        <div><dt>Занято мест</dt><dd class="p-left"></dd></div>
+        <div><dt>До конца</dt><dd class="p-timer"></dd></div>
+      </dl>
+    </section>
+  <div class="final-cta">
+    <a class="btn" data-cta="join" href="#join">Вступить в клуб</a>
+    <p class="note">1&nbsp;990&nbsp;₽ в месяц. Оплата и доступ через Telegram.</p>
+  </div>
+</section>
+
+
+
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <p class="foot-logo">Между нами</p>
+      <p class="foot-sub">Закрытый клуб Лили Миразимовой</p>
+    </div>
+    <nav class="foot-nav" aria-label="Ссылки">
+      <ul>
+        <li><a href="#" data-link="blog">Блог</a></li>
+        <li><a href="#" data-link="channel">Telegram-канал</a></li>
+        <li><a href="#" data-link="instagram">Instagram</a></li>
+        <li><a href="#" data-link="ask">Задать вопрос</a></li>
+      </ul>
+    </nav>
+    <div class="foot-ask">
+      <p>Остались вопросы?</p>
+      <a class="foot-btn" href="#" data-link="ask">Написать в Telegram</a>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <p>© 2026 Между нами</p>
+    <ul>
+      <li><a href="#" data-link="offer">Оферта</a></li>
+      <li><a href="#" data-link="privacy">Политика конфиденциальности</a></li>
+      <li><a href="#" data-link="requisites">Реквизиты</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+/* ===== Настройки ===== */
+const CONFIG = {
+  botUsername: "",                            // имя Telegram-бота без @ . Пока пусто, кнопка остаётся на месте
+  photoSrc: "img/lili-hero-phone.jpg",              // фото Лили. Файл лежит в папке img
+  photoSrcMobile: "img/lili-hero-phone.jpg", // облегчённый вертикальный кадр для телефона и планшета
+  photoPosition: "50% 0%",                     // какая часть фото остаётся в кадре: x y
+  photoPositionMobile: "50% 0%",
+  videoSrc: "",                               // видео-фрагмент (mp4), например "video/fragment.mp4". Пока пусто: показывается заглушка
+  videoPoster: "",
+  // Ссылки. Пока пусто, ссылки остаются заглушками. Вставляем по мере готовности.
+  links: { blog: "", ask: "", channel: "", instagram: "", offer: "", privacy: "", requisites: "" },                            // обложка видео, по желанию
+  // Золотой пропуск основательницы (первый экран). Заполнять ТОЛЬКО реальными данными. Пока пусто, блока нет.
+  // deadline: общий для всех срок, например "2026-12-07T23:59:00+03:00". Таймер не сбрасывается и не зависит от посетителя.
+  // placesTotal: сколько всего пропусков; placesLeft: сколько осталось; placesUrl: файл с числом оставшихся, например "places.json" ({"left": 37}), его обновляет команда по реальным оплатам.
+  // goldPrice: цена с золотым пропуском (₽ в месяц, фиксируется, пока человек в клубе); regularPrice: обычная цена.
+  // ВРЕМЕННО для просмотра: цена 1 490 и 50 мест названы пользователем; срок 7 декабря 23:59 по Москве поставлен мной предварительно, пока не назван настоящий. Заменить до публикации.
+  pass: { deadline: "2026-12-07T23:59:00+03:00", placesTotal: 50, placesLeft: 50, placesUrl: "", goldPrice: 1490, regularPrice: 1990 }
+};
+/* ===================== */
+(function(){
+  var q = new URLSearchParams(location.search);
+  // метка источника попадает в параметр start бота: ?src=ig_story
+  var src = (q.get('src') || q.get('utm_content') || 'site').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40) || 'site';
+  if (CONFIG.botUsername){
+    document.querySelectorAll('[data-cta]').forEach(function(a){
+      a.href = 'https://t.me/' + encodeURIComponent(CONFIG.botUsername) + '?start=' + ('join_' + src).slice(0,64);
+      a.rel = 'noopener';
+    });
+  }
+  // золотой пропуск: срок и места общие для всех, после срока или когда места кончились, скидка выключается
+  var P = Object.assign({}, CONFIG.pass || {});
+  var demo = q.get('demo') === 'pass' || q.get('demo') === 'pass-closed';
+  if (demo) P = { deadline: new Date(Date.now() + (2*86400 + 14*3600 + 32*60) * 1000).toISOString(), placesTotal: 50, placesLeft: 50, goldPrice: 1490, regularPrice: 1990 };
+  if (q.get('demo') === 'pass-closed') P.deadline = new Date(Date.now() - 1000).toISOString();
+  var passEls = document.querySelectorAll('.pass');
+  var ctaTexts = [].map.call(document.querySelectorAll('[data-cta]'), function(a){ return a.textContent; });
+  var noteEls = document.querySelectorAll('.note');
+  var noteTexts = [].map.call(noteEls, function(n){ return n.innerHTML; });
+  function money(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0') + '\u00a0₽'; }
+  var timerId = null;
+  function renderPass(){
+    var left = Date.now() < 0;
+    var ms = new Date(P.deadline).getTime() - Date.now();
+    var active = P.goldPrice > 0 && P.placesTotal > 0 && P.placesLeft > 0 && ms > 0;
+    if (!active){
+      passEls.forEach(function(e){ e.hidden = true; });
+      if (timerId){ clearInterval(timerId); timerId = null; }
+      document.querySelectorAll('[data-cta]').forEach(function(a, i){ a.textContent = ctaTexts[i]; a.classList.remove('gold'); });
+      noteEls.forEach(function(n, i){ n.innerHTML = noteTexts[i]; });
+      return;
+    }
+    var d = Math.floor(ms / 86400000), h = Math.floor(ms % 86400000 / 3600000), m = Math.floor(ms % 3600000 / 60000), sec = Math.floor(ms % 60000 / 1000);
+    function p2(x){ return (x < 10 ? '0' : '') + x; }
+    function put(cls, text){ document.querySelectorAll('.' + cls).forEach(function(e){ e.textContent = text; }); }
+    put('p-timer', (d ? d + '\u00a0д ' : '') + p2(h) + ':' + p2(m) + ':' + p2(sec));
+    put('p-left', (P.placesTotal - P.placesLeft) + '\u00a0из\u00a0' + P.placesTotal);
+    put('p-old', money(P.regularPrice));
+    put('p-new', money(P.goldPrice));
+    passEls.forEach(function(e){ e.hidden = false; });
+    document.querySelectorAll('[data-cta]').forEach(function(a){ a.textContent = 'Получить золотой пропуск'; a.classList.add('gold'); });
+    noteEls.forEach(function(n){ n.innerHTML = 'Оплата и доступ через Telegram.'; });
+  }
+  function startPass(){
+    if (!passEls.length || !(P.deadline && P.goldPrice > 0)) return;
+    renderPass();
+    timerId = setInterval(renderPass, 1000);
+  }
+  if (passEls.length && !demo && CONFIG.pass && CONFIG.pass.placesUrl){
+    fetch(CONFIG.pass.placesUrl + '?t=' + Date.now()).then(function(r){ return r.json(); }).then(function(j){ if (typeof j.left === 'number') P.placesLeft = j.left; }).catch(function(){}).then(startPass);
+  } else { startPass(); }
+  document.querySelectorAll('[data-link]').forEach(function(a){
+    var u = (CONFIG.links || {})[a.getAttribute('data-link')];
+    if (u){ a.href = u; if (/^https?:/.test(u)){ a.target = '_blank'; a.rel = 'noopener'; } }
+    else { a.addEventListener('click', function(e){ e.preventDefault(); }); }
+  });
+  if (CONFIG.videoSrc){
+    var box = document.getElementById('video');
+    var v = document.createElement('video');
+    v.controls = true; v.preload = 'metadata'; v.playsInline = true; v.src = CONFIG.videoSrc;
+    if (CONFIG.videoPoster) v.poster = CONFIG.videoPoster;
+    box.innerHTML = ''; box.appendChild(v);
+  }
+  var mobile = window.matchMedia('(max-width:899px)').matches;
+  var bg = document.getElementById('bg');
+  function put(url, pos){
+    var img = new Image();
+    img.alt = ''; img.decoding = 'async';
+    img.onload = function(){ bg.style.setProperty('--pos', pos); bg.insertBefore(img, bg.firstChild); requestAnimationFrame(function(){ img.classList.add('on'); }); };
+    img.onerror = function(){ if(url !== CONFIG.photoSrc) put(CONFIG.photoSrc, CONFIG.photoPosition); };
+    img.src = url;
+  }
+  put(mobile ? CONFIG.photoSrcMobile : CONFIG.photoSrc, mobile ? CONFIG.photoPositionMobile : CONFIG.photoPosition);
+})();
+</script>
+</body>
+</html>
