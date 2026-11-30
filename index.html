@@ -252,11 +252,11 @@ h1 span,.what h2 span,.months h2 span,.month-title,.week-n{background:var(--foil
     <p class="from">Закрытый клуб Лили Миразимовой</p>
     <h1>Между <span>нами</span></h1>
     <p class="sub">Как перестать быть сильной для всех и вернуть себе себя</p>
-    <section class="pass" aria-label="Золотой пропуск основательницы" hidden>
-      <p class="pass-label">Золотой пропуск основательницы</p>
+    <section class="pass" aria-label="Цена для первых участниц" hidden>
+      <p class="pass-label">Первые <span class="p-total">50</span> участниц</p>
       <p class="pass-price"><b class="p-new"></b><em>/&nbsp;мес.</em></p>
-      <p class="pass-old">Цена для всех <span class="p-old"></span></p>
-      <p class="pass-lock">Цена остаётся твоей, пока ты в клубе</p>
+      <p class="pass-lock">Эта цена остаётся за тобой, пока ты в клубе</p>
+      <p class="pass-old">Для всех остальных: <span class="p-old"></span> в месяц</p>
       <dl class="pass-stats">
         <div><dt>Занято мест</dt><dd class="p-left"></dd></div>
         <div><dt>До конца</dt><dd class="p-timer"></dd></div>
@@ -359,7 +359,7 @@ h1 span,.what h2 span,.months h2 span,.month-title,.week-n{background:var(--foil
 <section class="blk faq" id="faq" aria-labelledby="faq-h">
   <h2 id="faq-h">Вопросы и <span>ответы</span></h2>
   <div class="faq-list">
-    <details><summary>Сколько стоит клуб?</summary><p>Цена для всех 1&nbsp;990&nbsp;₽ в месяц. Золотой пропуск закрепляет более низкую цену за тобой, пока ты в клубе. Он заканчивается, когда разойдутся все места или выйдет время.</p></details>
+    <details><summary>Сколько стоит клуб?</summary><p>Первые 50 участниц вступают за 1&nbsp;490&nbsp;₽ в месяц, и эта цена остаётся за ними, пока они в клубе. Для всех остальных дальше 1&nbsp;990&nbsp;₽ в месяц. Цена для первых действует, пока не разойдутся все места или не выйдет время.</p></details>
     <details><summary>Нужно ли быть онлайн в определённое время?</summary><p>Нет. Прямых эфиров нет: всё в записи, смотришь, когда удобно.</p></details>
     <details><summary>Есть ли обязательные задания?</summary><p>Нет. Практики лёгкие, делаешь их в своём темпе. В клубе нет гонки и соревнований.</p></details>
     <details><summary>Как вступить и оплатить?</summary><p>Нажимаешь кнопку, открывается бот в Telegram. Оплата и доступ идут через Telegram.</p></details>
@@ -376,11 +376,11 @@ h1 span,.what h2 span,.months h2 span,.month-title,.week-n{background:var(--foil
 
 <section class="blk final" id="join" aria-labelledby="final-h">
   <h2 id="final-h">Присоединяйся к <span>клубу</span></h2>
-  <section class="pass" aria-label="Золотой пропуск основательницы" hidden>
-      <p class="pass-label">Золотой пропуск основательницы</p>
+  <section class="pass" aria-label="Цена для первых участниц" hidden>
+      <p class="pass-label">Первые <span class="p-total">50</span> участниц</p>
       <p class="pass-price"><b class="p-new"></b><em>/&nbsp;мес.</em></p>
-      <p class="pass-old">Цена для всех <span class="p-old"></span></p>
-      <p class="pass-lock">Цена остаётся твоей, пока ты в клубе</p>
+      <p class="pass-lock">Эта цена остаётся за тобой, пока ты в клубе</p>
+      <p class="pass-old">Для всех остальных: <span class="p-old"></span> в месяц</p>
       <dl class="pass-stats">
         <div><dt>Занято мест</dt><dd class="p-left"></dd></div>
         <div><dt>До конца</dt><dd class="p-timer"></dd></div>
@@ -483,8 +483,9 @@ const CONFIG = {
     put('p-left', (P.placesTotal - P.placesLeft) + '\u00a0из\u00a0' + P.placesTotal);
     put('p-old', money(P.regularPrice));
     put('p-new', money(P.goldPrice));
+    put('p-total', String(P.placesTotal));
     passEls.forEach(function(e){ e.hidden = false; });
-    document.querySelectorAll('[data-cta]').forEach(function(a){ a.textContent = 'Получить золотой пропуск'; a.classList.add('gold'); });
+    document.querySelectorAll('[data-cta]').forEach(function(a){ a.textContent = 'Вступить за ' + money(P.goldPrice); a.classList.add('gold'); });
     noteEls.forEach(function(n){ n.innerHTML = 'Оплата и доступ через Telegram.'; });
   }
   function startPass(){
