@@ -95,6 +95,8 @@ html{scroll-behavior:smooth}
 .month-title{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(25px,9.2vw,64px);line-height:1.15;white-space:nowrap;color:var(--cream)}
 .month .month-title{background:none;-webkit-text-fill-color:var(--cream);color:var(--cream)}
 .month-sub{max-width:28em;margin:0;font-size:16px;line-height:1.55;color:rgba(254,249,246,.86)}
+.ritual{max-width:34em;margin:0 auto clamp(20px,3vw,30px);padding:18px 22px;border:1px solid rgba(240,207,134,.45);border-radius:22px;font-size:clamp(16px,4.2vw,19px);line-height:1.55;color:rgba(254,249,246,.92);text-wrap:pretty}
+.ritual b{font-weight:800;color:var(--cream)}
 .weeks{display:grid;gap:14px;grid-template-columns:1fr;margin:0;padding:0;list-style:none}
 .week{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;padding:20px 22px;border-radius:24px;background:rgba(12,7,10,.62);border:1px solid rgba(254,249,246,.18)}
 .week-n{grid-row:1 / span 2;align-self:start;font-variant-numeric:lining-nums;font-family:var(--display);font-weight:700;font-size:44px;line-height:1;color:var(--red-bright)}
@@ -102,7 +104,7 @@ html{scroll-behavior:smooth}
 .week h3{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(22px,5.4vw,26px);line-height:1.2;color:var(--cream)}
 .week p{margin:0;font-size:15px;line-height:1.55;color:rgba(254,249,246,.84)}
 .months-end{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:clamp(28px,4vw,44px)}
-.months-end .rec{margin:0 0 clamp(18px,2.4vw,24px);font-size:clamp(16px,4.2vw,18px);color:rgba(254,249,246,.9)}
+.months-end .rec{margin:0 0 clamp(18px,2.4vw,24px);max-width:30em;text-align:center;text-wrap:balance;font-size:clamp(16px,4.2vw,18px);color:rgba(254,249,246,.9)}
 @media(min-width:760px){.months{--secpad:48px;padding:96px var(--secpad) 112px}.weeks{grid-template-columns:repeat(2,1fr);gap:18px}}
 @media(min-width:1100px){.months{--secpad:72px;padding:112px var(--secpad) 128px}.weeks{grid-template-columns:repeat(4,1fr)}.week{grid-template-columns:1fr;gap:10px;padding:26px 24px}.week-n{grid-row:auto}}
 /* телефон */
@@ -272,7 +274,7 @@ h1 span,.what h2 span,.months h2 span,.month-title,.week-n{background:var(--foil
 
 <section class="what" id="about" aria-labelledby="what-h">
   <h2 id="what-h">Что такое «<span>Между нами</span>»?</h2>
-  <p class="lead">Это мой закрытый клуб для женщин, которые всё понимают головой, но пока не получается жить для себя. Я психолог и поэт. Здесь ты учишься слышать свои желания и замечать, где соглашаешься на автомате, хотя не хотела. Без гонки и обязательных заданий.</p>
+  <p class="lead">Это мой закрытый клуб в&nbsp;Telegram для женщин, которые всё понимают головой, но пока не получается жить для себя. Я психолог и поэт. Здесь ты учишься слышать свои желания и замечать, где соглашаешься на автомате, хотя не хотела. Без гонки и обязательных заданий.</p>
   <ul class="chips" aria-label="Темы клуба">
     <li>#Отношения</li><li>#Одиночество</li><li>#Границы</li><li>#Тревога</li><li>#Желания</li><li>#Кто&nbsp;я</li>
   </ul>
@@ -295,14 +297,15 @@ h1 span,.what h2 span,.months h2 span,.month-title,.week-n{background:var(--foil
       <h3 class="month-title">«А если я попробую?»</h3>
       <p class="month-sub">Месяц, в котором мы тренируем навык действовать, несмотря на сомнения.</p>
     </div>
+    <p class="ritual"><b>Каждый понедельник</b> я читаю тебе своё стихотворение по&nbsp;теме месяца, а&nbsp;потом мы говорим о&nbsp;том, что оно в&nbsp;нас подняло.</p>
     <ol class="weeks">
       <li class="week"><span class="week-n" aria-hidden="true">1</span><h3>Чего мне вообще хочется?</h3><p>Мой <b>видеоподкаст</b> о желаниях и привычке откладывать своё. <b>Практика</b> «Карта маленьких смелостей» и знакомство в <b>чате</b>.</p></li>
-      <li class="week"><span class="week-n" aria-hidden="true">2</span><h3>А что обо мне подумают?</h3><p>Я расскажу, как отличать реальное событие от своей интерпретации. <b>Практика</b> на наблюдение за своими мыслями и <b>разговор</b> о неловких ситуациях.</p></li>
+      <li class="week"><span class="week-n" aria-hidden="true">2</span><h3>А что обо мне подумают?</h3><p>Как отличать реальное событие от своей интерпретации. <b>Практика</b> на наблюдение за своими мыслями и <b>разговор</b> о неловких ситуациях.</p></li>
       <li class="week"><span class="week-n" aria-hidden="true">3</span><h3>Разрешаю себе попробовать</h3><p>Мой <b>видеоподкаст</b> о публичности и новых начинаниях. Маленький шаг к делу, которое давно интересует: творчество, спорт, учёба, новый маршрут.</p></li>
-      <li class="week"><span class="week-n" aria-hidden="true">4</span><h3>Я попробовала. Что дальше?</h3><p>Почему не каждое начинание должно стать достижением. Что понравилось, что хочется повторить, и <b>рубрика</b> «Сегодня я решилась».</p></li>
+      <li class="week"><span class="week-n" aria-hidden="true">4</span><h3>Я попробовала. Что дальше?</h3><p>Моё короткое <b>видео</b> о&nbsp;том, почему не каждое начинание должно стать достижением. Что понравилось, что хочется повторить, и <b>рубрика</b> «Сегодня я решилась».</p></li>
     </ol>
     <div class="months-end">
-      <p class="rec">Всё в записи, смотришь, когда удобно.</p>
+      <p class="rec">Всё в записи, смотришь, когда удобно. А&nbsp;говорим в&nbsp;чате, когда удобно тебе.</p>
       <a class="btn" data-cta="join" href="#join">Вступить в клуб</a>
       <p class="note">1&nbsp;990&nbsp;₽ в месяц. Оплата и доступ через Telegram.</p>
     </div>
@@ -360,7 +363,7 @@ h1 span,.what h2 span,.months h2 span,.month-title,.week-n{background:var(--foil
     <details><summary>Нужно ли быть онлайн в определённое время?</summary><p>Нет. Прямых эфиров нет: всё в записи, смотришь, когда удобно.</p></details>
     <details><summary>Есть ли обязательные задания?</summary><p>Нет. Практики лёгкие, делаешь их в своём темпе. В клубе нет гонки и соревнований.</p></details>
     <details><summary>Как вступить и оплатить?</summary><p>Нажимаешь кнопку, открывается бот в Telegram. Оплата и доступ идут через Telegram.</p></details>
-    <details><summary>Что будет в первый месяц?</summary><p>Тема первого месяца «А если я попробую?». Четыре недели: желания, страх оценки, первый шаг и итоги.</p></details>
+    <details><summary>Где всё проходит?</summary><p>В&nbsp;Telegram. После оплаты бот даст доступ в&nbsp;закрытый клуб: там мои стихи, видеоподкасты, практики и&nbsp;чат.</p></details>
   </div>
   <div class="ask">
     <div>
