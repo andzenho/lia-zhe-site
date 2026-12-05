@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Между нами: закрытый клуб Лили Миразимовой</title>
+<title>Между нами: женский клуб Лилии Миразимовой</title>
 <meta name="description" content="«Между нами»: закрытый женский клуб в Telegram. Место, где можно лучше понять себя, найти своих людей и маленькими шагами сделать жизнь более своей.">
 <!-- ПЕРЕД ПУБЛИКАЦИЕЙ удалить следующую строку: пока страница закрыта от поисковиков -->
 <meta name="robots" content="noindex, nofollow">
@@ -41,8 +41,8 @@ h1,h2,h3,p,figure{margin:0}
 .btn-line:hover{background:var(--red);color:#fff}
 .btn-red{background:var(--red);color:#FBF7F0}
 .btn-red:hover{background:#5E0003}
-.btn-black{background:var(--black);border-color:var(--black);color:#fff}
-.btn-black:hover{background:#000}
+.btn-black{background:transparent;border-color:var(--red);color:var(--red)}
+.btn-black:hover{background:var(--red);color:#fff}
 .price-note{margin:14px auto 0;max-width:30em;font-size:14px;line-height:1.6;text-align:center;color:var(--soft);text-wrap:balance}
 
 /* рваный край бумаги */
@@ -51,15 +51,16 @@ h1,h2,h3,p,figure{margin:0}
 
 /* ===== первый экран ===== */
 .hero{position:relative}
-.hero-top{--ph:max(340px,min(133.34vw,calc(100svh - 280px)));--t:min(21vw,13.5svh);position:relative;background:#0B0B0F}
+.hero-top{overflow-x:clip;--ph:max(340px,min(133.34vw,calc(100svh - 280px)));--t:min(21vw,13.5svh);position:relative;background:#0B0B0F}
 .hero-photo{position:relative;height:var(--ph);overflow:hidden;background:linear-gradient(180deg,#c3bdba 0,#d1c8c0 35%,#cec7c0 55%,#bfbab6 75%,#0B0B0F 100%)}
 .hero-photo img{display:block;width:min(100%,calc(var(--ph) * .8));height:100%;margin:0 auto;object-fit:cover;object-position:50% 0}
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,11,15,0) 58%,rgba(11,11,15,.55) 76%,#0B0B0F 100%)}
 .hero-title{position:relative;z-index:2;margin-top:calc(var(--t) * -1.43);padding:0 0 calc(var(--t) * .43);color:#FBF7EE;text-align:center}
-.from{padding:0 5vw;text-align:right;font-size:clamp(11px,3.2vw,13px);font-weight:500;text-transform:uppercase;letter-spacing:.11em;color:#FBF7EE;text-shadow:0 1px 6px rgba(0,0,0,.75)}
+.from{padding:0 24px;text-align:right;font-size:clamp(9px,2.4vw,10px);font-weight:500;text-transform:uppercase;letter-spacing:.11em;color:#FBF7EE;text-shadow:0 1px 6px rgba(0,0,0,.75)}
 h1{font-family:var(--script);font-weight:400;font-size:var(--t);line-height:1.05;white-space:nowrap;margin-top:.22em;padding-right:2vw}
 .tagline{margin-top:.15em;font-size:clamp(11px,3.4vw,15px);font-weight:500;text-transform:uppercase;letter-spacing:.2em;color:#FBF7EE;text-shadow:0 1px 6px rgba(0,0,0,.75)}
-.hero .torn{bottom:-14px;z-index:1}
+/* рваный край: самые глубокие провалы бумаги доходят ровно до низа чёрного фона, бежевая щель не видна */
+.hero .torn{bottom:calc(max(104vw,560px) * -.0095);z-index:1;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 17%);mask-image:linear-gradient(180deg,transparent 0,#000 17%)}
 /* окно широкое и невысокое: фото целиком по высоте, по бокам цвет его фона */
 @media(max-width:899px) and (min-aspect-ratio:1/2){
   .hero-photo img{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
@@ -67,6 +68,7 @@ h1{font-family:var(--script);font-weight:400;font-size:var(--t);line-height:1.05
 }
 .hero-offer{position:relative;padding:24px 24px 52px;text-align:center}
 .what-is{max-width:24em;margin:0 auto 18px;font-size:14px;font-weight:600;line-height:1.5;color:var(--brown);text-wrap:balance}
+.basis{max-width:24em;margin:0 auto 18px;font-size:14px;line-height:1.6;color:var(--brown);text-align:center}
 .sub{max-width:19em;margin:0 auto 10px;font-size:clamp(18px,5vw,22px);line-height:1.45;color:var(--ink);text-wrap:balance}
 
 /* ===== центральная колонка с коллажем по краям ===== */
@@ -165,12 +167,23 @@ h1{font-family:var(--script);font-weight:400;font-size:var(--t);line-height:1.05
 .fine{max-width:30em;margin:18px auto 0;font-size:13.5px;line-height:1.6;color:var(--soft);text-wrap:balance}
 .anytime{max-width:26em;margin:44px auto 24px;font-size:14px;font-weight:600;line-height:1.6;text-transform:uppercase;letter-spacing:.02em;text-wrap:balance}
 
-.for{margin-top:68px}
-.for h2{font-size:clamp(34px,10.4vw,64px);color:var(--brown)}
+.for{margin-top:68px;padding:0 24px}
+.for .fw-list li+li{margin-top:32px}
+.for h2{font-size:clamp(34px,10.4vw,64px);color:var(--brown);text-align:center;text-wrap:balance}
 .fw-list{max-width:520px;margin:26px auto 0;padding:0;list-style:none;text-align:left}
 .fw-list li{display:flex;gap:14px;margin-top:14px;font-size:15px;line-height:1.55;color:var(--ink)}
 .fw-list svg{flex:none;margin-top:-2px;color:var(--red)}
-.for-note{max-width:30em;margin:26px auto 0;font-size:15px;line-height:1.65;color:var(--ink);text-wrap:balance}
+.fw-em{flex:none;font-size:18px;line-height:1.4}
+.bonus{max-width:520px;margin:56px auto 0;padding:0 24px;text-align:center;color:var(--ink)}
+.bonus h2{font-family:var(--script);font-weight:400;font-size:clamp(30px,8vw,46px);color:var(--brown);line-height:1.1}
+.bonus p{font-size:15px;line-height:1.6;margin-top:14px;text-wrap:balance}
+.bonus .gift{font-weight:600;color:var(--brown)}
+.timer{display:flex;justify-content:center;gap:12px;margin:22px 0 6px;font-variant-numeric:tabular-nums}
+.timer div{min-width:62px;padding:10px 6px;border:1px solid var(--brown);border-radius:10px}
+.timer b{display:block;font-size:26px;font-weight:600;color:var(--brown)}
+.timer span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+
+.for-note{max-width:34em;margin:32px auto 0;font-size:15px;line-height:1.55;color:var(--ink);text-align:center;text-wrap:balance}
 
 /* ===== о Лиле ===== */
 .about{position:relative;isolation:isolate;overflow:hidden;background:var(--brown);color:#F7F1E6;padding:0 24px 92px}
@@ -269,30 +282,167 @@ h1{font-family:var(--script);font-weight:400;font-size:var(--t);line-height:1.05
   .faq{padding-top:110px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.oval img,.sticky{transition:none}}
+
+/* ===== правки дизайна: единая лестница заголовков, блоки, кнопки ===== */
+.btn + .btn{margin-top:12px}
+.hero-meta{margin:0 auto 16px;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.h-sec.h-sec{font-family:var(--body);font-weight:600;font-size:clamp(25px,6.8vw,36px);line-height:1.25;color:var(--brown);text-align:center;text-wrap:balance}
+.mini-h,.dir-note,.fine,.month-label{font-size:14px}
+.chips li{padding:9px 14px;font-size:14px}
+.brave .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:460px;margin-top:18px}
+.brave .chips li{display:flex;align-items:center;justify-content:center;min-height:52px;padding:8px 12px;font-size:14px;line-height:1.3;text-align:center;text-transform:none;letter-spacing:0;white-space:normal}
+.for .fw-list li br{display:none}
+.for .fw-list b{display:block;margin-bottom:6px;font-weight:600}
+.for .fw-em{width:26px;height:26px;font-size:0;line-height:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4' fill='none' stroke='%237B0004' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.month,.poems,.calm{max-width:33em;margin:40px auto 0;padding:32px 20px;border:0;border-radius:22px;background:rgba(255,255,255,.62)}
+.month{background:#fff;border:1.5px solid rgba(123,0,4,.28);box-shadow:0 14px 34px -18px rgba(74,39,28,.45)}
+.weeks{margin-top:22px}
+.week-n{font-size:64px}
+.more summary{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:10px;list-style:none;cursor:pointer;font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--red)}
+.more summary::-webkit-details-marker{display:none}
+.more[open] summary{display:none}
+.more p{margin-top:14px}
+.bonus{max-width:520px;margin:40px auto 0;padding:30px 20px;border:1.5px solid var(--brown);border-radius:22px;background:var(--bg)}
+.bonus .gift{font-size:clamp(18px,5vw,22px);line-height:1.35}
+.timer{gap:10px;margin:22px 0 0}
+.timer div{min-width:64px;padding:12px 6px;background:#fff}
+.timer b{font-size:32px;line-height:1.1}
+.timer span{font-size:12px}
+.anytime{margin:32px auto 20px}
+.role p:first-child{font-family:var(--script);font-size:clamp(36px,10vw,52px);line-height:1.1}
+.role p:first-child b{font-weight:400}
+.role p + p{margin-top:16px}
+.reg li{margin-top:12px;padding:14px 16px 14px 38px;border:1px solid rgba(247,241,230,.28);border-radius:14px}
+.reg li::before{left:16px;top:22px}
+.foot ul a{padding:12px 0;font-size:14px}
+
+/* все заголовки кроме «Между нами» прямым шрифтом, название остаётся рукописным */
+.month-title.month-title{font-family:var(--body);font-size:clamp(24px,6.8vw,34px);font-weight:600;line-height:1.25;white-space:normal;text-wrap:balance;overflow-wrap:break-word}
+.poems h3 .script{font-family:var(--body);font-size:clamp(24px,6.8vw,34px);font-weight:600;line-height:1.25;text-wrap:balance}
+.poems h3 .lead{margin-top:10px}
+.role p:first-child{font-family:var(--body);font-size:clamp(24px,6.8vw,32px);font-weight:600;line-height:1.25}
+.role p:first-child b{font-weight:600}
+.about h2{font-family:var(--body);font-weight:600;font-size:clamp(28px,8vw,52px);line-height:1.15}
+.ask-h.ask-h{font-family:var(--body);font-size:clamp(24px,6.8vw,34px);font-weight:600}
+.env .env-h{font-family:var(--body);font-weight:600;font-size:clamp(20px,5.6vw,32px);line-height:1.2}
+
+/* отступы между крупными блоками */
+.for{margin-bottom:64px}
+.sheet{padding-top:56px}
+.hugs{margin:40px 0 48px 50%}
+.inside{margin-top:16px}
+#months{margin-top:72px}
+.bonus .bonus-tag{display:inline-block;margin:0 0 6px;padding:6px 18px;border-radius:999px;background:var(--red);color:#fff;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.bonus .gift{margin-top:8px}
+.bonus .deadline{margin-top:22px;padding-top:20px;border-top:1px solid rgba(74,39,28,.25);font-weight:600;color:var(--brown)}
+.bonus .timer-cap{margin-top:16px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.bonus .timer{margin-top:12px}
+
+/* ===== единая шкала размеров: основной текст 16, метки 14 капсом, заголовки блоков 24–30, разделов 26–36 ===== */
+main .fw-list li,main .in-list li,main .pace,main .week p,main .gift-t,main .gift-list li,main .for-note,main .bonus p,main .faq details p,main .basis,main .start p,main .q-list li,main .copy,main #poems .copy p,main #poems .copy > p:first-child{font-size:16px;line-height:1.65}
+main .h-caps{font-size:clamp(26px,7vw,36px);font-weight:600;line-height:1.25;text-transform:none;letter-spacing:0;color:var(--brown);text-wrap:balance}
+main .month-title.month-title,main .poems h3 .script,main .calm h3,main .role p:first-child,main .ask-h.ask-h{font-size:clamp(24px,6.4vw,30px);font-weight:600;line-height:1.25;text-transform:none;letter-spacing:0}
+main .calm h3{color:var(--red);text-wrap:balance}
+main .week h3{font-size:18px;font-weight:600;line-height:1.35;text-transform:none;letter-spacing:0}
+main .bonus .gift,main .gift-h b{font-size:clamp(20px,5.4vw,24px);line-height:1.3}
+main .mini-h,main .poems h3 .lead,main .month-label,main .bonus .bonus-tag,main .bonus .timer-cap,main .hero-meta{font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;line-height:1.4}
+main .fine,main .dir-note,main .anytime{font-size:14px;line-height:1.55}
+main .faq summary{font-size:16px}
+
+/* висячие слова: баланс в заголовках, нет одиночного слова на последней строке абзацев */
+main h1,main h2,main h3,main .gift,main .lead,main .month-sub{text-wrap:balance}
+main p,main li,main summary{text-wrap:pretty}
+main .hero-offer p,main .bonus p,main .gift-t,main .gift-h{text-wrap:balance}
+
+/* блок про Лилю: убрали лишний декор, одно фото, имя под ним, текст, простой список регалий */
+.about{padding:64px 24px 80px}
+.about .swirl,.about .stack .back,.about .stack .clip{display:none}
+.about-head{display:block;min-height:0;padding-top:0;text-align:center}
+.stack{width:70%;max-width:280px;margin:0 auto}
+.stack .front{transform:none}
+.about h2{position:static;margin-top:26px;text-align:center;text-shadow:none;font-size:clamp(30px,8vw,44px);line-height:1.2}
+.about h2 span{display:inline;white-space:normal}
+.about h2 span:first-child{text-align:center;padding-right:0}
+.role{max-width:34em;margin:36px auto 0}
+.reg{max-width:34em;margin:32px auto 0}
+.reg li{margin:0;padding:14px 0 14px 24px;border:0;border-top:1px solid rgba(247,241,230,.22);border-radius:0}
+.reg li:last-child{border-bottom:1px solid rgba(247,241,230,.22)}
+.reg li::before{left:4px;top:24px}
+.reg b{font-size:16px;font-weight:600;text-transform:none;line-height:1.4}
+@media(min-width:900px){.about-in{align-items:start}.about-head{padding-top:8px}.role{margin-top:0}}
+.ask-h.ask-h{text-align:center;margin:34px 0 18px}
+
+/* конверт: заголовок в одну строку, кружок ниже и не перекрывает его */
+.env .env-h{left:10%;right:10%;top:31%;font-size:clamp(18px,5vw,30px);white-space:nowrap}
+.oval{top:49%}
+
+/* плавный переход фона сбоку от бежевого к коричневому, без резкой границы */
+@media(max-width:899px){.collage{background:var(--bg)}}
+
+/* «Старт 13 декабря» на первом экране: плашка с иконкой календаря */
+.hero-meta{display:inline-flex;align-items:center;gap:10px;margin:2px auto 18px;padding:10px 20px;border:1.5px solid var(--red);border-radius:999px;background:var(--paper);font-size:15px;font-weight:600;letter-spacing:.08em;line-height:1.2;text-transform:uppercase;color:var(--red)}
+.hero-meta::before{content:"";flex:none;width:20px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237B0004' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") center/contain no-repeat}
+#poems .copy{text-align:left}
+#poems .copy p{font-size:16px;line-height:1.7}
+#poems .copy > p:first-child{font-size:18px;line-height:1.6;color:var(--black)}
+#poems .copy p + p,#poems .more p,#poems .q-list + p{margin-top:18px}
+.q-list{margin:14px 0 0;padding:0;list-style:none}
+.q-list li{margin-top:10px;padding:12px 16px;border-left:3px solid var(--red);border-radius:0 12px 12px 0;background:var(--paper);font-size:16px;line-height:1.5;color:var(--ink)}
+.callout{padding:18px 20px;border:1px solid rgba(123,0,4,.22);border-radius:16px;background:var(--paper)}
+.gift-list{max-width:22em;margin:16px auto 0;padding:0;list-style:none;text-align:left}
+.gift-list li{position:relative;margin-top:10px;padding-left:34px;font-size:15px;line-height:1.5;color:var(--ink)}
+.gift-list li::before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4' fill='none' stroke='%237B0004' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.poems h3 .lead{margin:0 0 10px}
+.copy:has(.gift-h){max-width:none;margin:34px 0 0;padding:26px 20px 24px;border:1.5px dashed var(--red);border-radius:18px;background:var(--paper);text-align:center}
+.gift-h{margin:0}
+.gift-h::before{content:"";display:block;width:40px;height:40px;margin:0 auto 10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237B0004' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9.5 3 6 4.5 7.5 6.5 8.7 8 12 7 12 7zM12 7c2.5-4 6-2.5 4.5-.5C15.3 8 12 7 12 7z'/%3E%3C/svg%3E") center/contain no-repeat}
+.gift-h b{font-size:clamp(18px,5vw,22px);font-weight:600;line-height:1.3;color:var(--red)}
+.gift-t{margin-top:10px!important;font-size:15px;line-height:1.65;color:var(--ink);text-align:center;text-wrap:balance}
+.month-sub{display:inline-block;max-width:none;margin:18px auto 0;padding:10px 22px;border:1.5px solid var(--red);border-radius:999px;background:var(--paper);font-size:clamp(15px,4.2vw,18px);font-weight:600;letter-spacing:.02em;color:var(--red);text-wrap:balance}
+/* приписка под «Тебе может быть интересно»: размером как заголовок */
+main .for-note.for-note{max-width:22em;font-size:clamp(25px,6.8vw,36px);line-height:1.3}
+/* первый экран: «Ближе к себе…» заголовком, абзац под ним подзаголовком, размеры как у остальных заголовков и текста */
+.hero-offer .sub.sub{max-width:14em;margin:0 auto 14px;font-weight:600;font-size:clamp(25px,6.8vw,36px);line-height:1.25;color:var(--brown)}
+.hero-offer .basis.basis{max-width:26em;margin:0 auto 22px;font-size:16px;line-height:1.65;color:var(--ink)}
+/* под рваным краем: фон начинается цветом бумаги разрыва и плавно переходит в бежевый, без шва */
+@media(max-width:899px){.hero-offer{background:linear-gradient(180deg,#F7F4EE 0,#F7F4EE 12%,var(--bg) 100%)}}
+.space-intro{margin:0 auto 8px;max-width:30em;text-align:center}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Перейти к содержимому</a>
-
 <header class="hero">
   <div class="hero-top">
     <div class="hero-photo"><img src="img/m/hero.webp" alt="Лиля Миразимова" width="960" height="1280" fetchpriority="high"></div>
     <div class="hero-title">
-      <p class="from">Закрытый клуб Лили Миразимовой</p>
+      <p class="from">Женский клуб Лилии Миразимовой</p>
       <h1>Между нами</h1>
-      <p class="tagline">Клуб маленьких смелостей</p>
+      
+      
     </div>
     <img class="torn" src="img/m/torn.webp" alt="" width="1400" height="75">
   </div>
   <div class="hero-offer">
     <p class="sub">Ближе к себе. Ближе к своим.</p>
-    <p class="what-is">Закрытый женский клуб о&nbsp;внутренней опоре, маленьких смелостях, новых интересах и&nbsp;людях, с&nbsp;которыми по&nbsp;пути</p>
-    <a class="btn btn-line" data-cta="join" href="#join">Присоединиться к клубу</a>
-    <p class="price-note">1&nbsp;490&nbsp;₽ в месяц для первых 50 участниц. Эта цена остаётся за тобой, пока ты в клубе<br>Для всех остальных: 1&nbsp;990&nbsp;₽ в месяц</p>
+    <p class="basis">Это пространство, где мы учимся слышать себя, доверять собственным решениям и смелее пробовать новое.</p>
+    
+    <p class="hero-meta">Старт 13&nbsp;декабря</p>
+    <a class="btn btn-red" data-cta="join" href="#join">Присоединиться за 1&nbsp;990&nbsp;₽</a>
+    <a class="btn btn-line" href="#months">Посмотреть программу месяца</a>
   </div>
 </header>
 
 <main id="main">
+<section class="for" id="for" aria-labelledby="for-h">
+      <h2 class="h-sec" id="for-h">Тебе может быть интересно «Между нами», если…</h2>
+      <ul class="fw-list">
+        <li><span class="fw-em" aria-hidden="true">💫️</span><span><b>Хочется лучше слышать себя.</b><br><br>Разбираться в собственных желаниях, чувствах и решениях, замечать свои достижения и меньше ориентироваться только на чужие ожидания.</span></li>
+        <li><span class="fw-em" aria-hidden="true">💫️</span><span><b>Интересно понимать психологию и применять её в жизни.</b><br><br>Узнавать, почему срабатывают привычные сценарии, и пробовать небольшие упражнения, которые помогают смотреть на ситуации по-новому.</span></li>
+        <li><span class="fw-em" aria-hidden="true">💫️</span><span><b>Хочется больше нового и своего.</b><br><br>Находить интересы, пробовать занятия, давать место отдыху, творчеству, удовольствию и давно отложенным желаниям.</span></li>
+        <li><span class="fw-em" aria-hidden="true">💫️</span><span><b>Хочется быть среди своих.</b><br><br>Общаться с другими женщинами, находить собеседниц, делиться историями, идеями, шутками и обычной жизнью.</span></li>
+      </ul>
+      <p class="for-note"><b>Необязательно приходить с проблемой или конкретным запросом.</b> Можно просто из интереса к себе и к жизни.</p>
+    </section>
 <div class="collage">
   <img class="deco d-olive" src="img/m/olive.webp" alt="" loading="lazy" width="400" height="711">
   <img class="deco d-letter" src="img/m/letter.webp" alt="" loading="lazy" width="520" height="924">
@@ -311,26 +461,10 @@ h1{font-family:var(--script);font-weight:400;font-size:var(--t);line-height:1.05
   <img class="deco d-letter4" src="img/m/letter.webp" alt="" loading="lazy" width="520" height="924">
 
   <div class="sheet">
-    <section id="about" aria-labelledby="what-h">
-      <h2 class="what-h" id="what-h"><span class="caps">Что такое</span> <span class="script">«Между нами»?</span></h2>
-      <div class="copy">
-        <p>«Между нами»&nbsp;— закрытый женский клуб в&nbsp;Telegram про внутреннюю опору, проявленность, удовольствие от жизни и человеческое общение.</p>
-        <p>Это пространство, где можно лучше понимать себя, пробовать новое, знакомиться, делиться мыслями и постепенно добавлять в жизнь то, чего действительно хочется.</p>
-      </div>
-      <div class="differ">
-        <h3 class="script">Пространство, где можно быть разной</h3>
-        <div class="copy">
-          <p>Здесь не нужно становиться лучше, продуктивнее или смелее всех. Можно слушать, наблюдать, пробовать, общаться и постепенно становиться ближе к себе.</p>
-          <p>Клуб не про идеальную версию себя, постоянную продуктивность и бесконечное саморазвитие. Здесь можно быть активной, тихой, сомневающейся, смелой, уставшей, заинтересованной.</p>
-        </div>
-      </div>
-      <p class="mini-h" id="dirs-h">Пять направлений клуба</p>
-      <ul class="chips" aria-labelledby="dirs-h">
-        <li>#Внутренняя опора</li><li>#Проявленность</li><li>#Удовольствие от жизни</li><li>#Отношения и общение</li><li>#Своя жизнь</li>
-      </ul>
-      <p class="dir-note">Своя жизнь&nbsp;— это желания, деньги, работа, решения и перемены</p>
-    </section>
-
+    <h3 class="h-sec" style="color:var(--red);margin:0 0 24px">Пространство, где можно быть разной</h3>
+    <div class="copy space-intro">
+      <p>Здесь <b>не нужно быть сильной для всех</b>, удобной или правильной. Можно прийти уставшей, растерянной, смешливой, сомневающейся. Рядом женщины с&nbsp;разными историями, и&nbsp;<b>в&nbsp;чужой истории часто узнаёшь свою</b>.</p>
+    </div>
     <div class="hugs">
       <figure class="pol h1"><img src="img/m/hug-talk.webp" alt="Лиля разговаривает с гостьей вечера" loading="lazy" width="600" height="899"></figure>
       <figure class="pol h2"><img src="img/m/hug-two.webp" alt="Лиля обнимает женщину" loading="lazy" width="600" height="399"></figure>
@@ -338,7 +472,7 @@ h1{font-family:var(--script);font-weight:400;font-size:var(--t);line-height:1.05
     </div>
 
     <section class="inside" id="inside" aria-labelledby="inside-h">
-      <h2 class="script" id="inside-h">Что ты найдёшь внутри</h2>
+      <h2 class="h-sec" id="inside-h">Что ты найдёшь внутри</h2>
       <ul class="in-list">
         <li>Больше понимания себя</li>
         <li>Поддерживающее женское окружение</li>
@@ -352,36 +486,45 @@ h1{font-family:var(--script);font-weight:400;font-size:var(--t);line-height:1.05
     <section id="months" aria-labelledby="months-h">
       <h2 class="h-caps" id="months-h">Каждый месяц — новая&nbsp;тема</h2>
       <div class="copy">
-        <p><b>Психология, личные истории, приглашённые эксперты, практики, обсуждения, хобби и маленькие действия, которые помогают не только думать о переменах, но и получать новый опыт.</b></p>
-        <p>Каждый месяц выбирается одна общая тема. Вокруг неё выходят материалы, проходят обсуждения и предлагаются небольшие активности.</p>
+        <p><b>Разные темы. Один принцип: понимать и пробовать.</b></p>
+        <p>Тема меняется, а подход остаётся: понятная психология, личные примеры, практики, маленькие смелости и поддерживающее общение.</p>
       </div>
-      <p class="mini-h">В подписку входят</p>
+      <p class="mini-h">В подписку клуба входят</p>
       <ul class="fw-list">
-        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Мой авторский видеоподкаст</span></li>
+        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Авторские видеоподкасты на тему месяца</span></li>
         <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Мои короткие видео, аудио или личные заметки</span></li>
-        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Один материал или разговор с приглашённым экспертом</span></li>
-        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Две-три небольшие практики</span></li>
+        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Две-три небольшие КПТ-практики</span></li>
         <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>«Маленькая смелость месяца»</span></li>
-        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Одна активность про хобби, общение или удовольствие</span></li>
+        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>«Между строк» — стихорефлексия</span></li>
         <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Еженедельные вопросы и обсуждения</span></li>
-        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Закрытый чат в&nbsp;Telegram</span></li>
+        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Закрытый чат в Telegram</span></li>
       </ul>
-      <p class="pace">Материалы можно проходить в удобном темпе. Не нужно смотреть всё, выполнять все задания или постоянно писать в&nbsp;чат.</p>
+      <p class="pace">Материалы можно проходить <b>в удобном темпе</b>. Не нужно смотреть всё, выполнять все задания или постоянно писать в&nbsp;чат.</p>
 
       <div class="month">
         <p class="month-label">Тема первого месяца</p>
-        <h3 class="month-title script">«А если я попробую?»</h3>
-        <p class="month-sub">Месяц, в котором мы тренируем навык действовать, несмотря на сомнения.</p>
+        <h3 class="month-title script">«Моя следующая глава»</h3>
+        <p class="month-sub">13 декабря 2026 — 13 января 2027</p>
+        <div class="copy">
+          <p>Перед Новым годом мы немного <b>оглянемся назад</b> и посмотрим: что стало частью нашего опыта, какие привычные мысли влияют на решения и чего хочется дальше?</p>
+          <p>А после праздников попробуем сделать <b>один небольшой шаг</b> к тому, что действительно интересно.</p>
+        </div>
         <ol class="weeks">
-          <li class="week"><span class="week-n" aria-hidden="true">1</span><h3>Чего мне вообще хочется?</h3><p>Мой видеоподкаст о желаниях и привычке откладывать своё. Практика «Карта маленьких смелостей» и знакомство в чате.</p></li>
-          <li class="week"><span class="week-n" aria-hidden="true">2</span><h3>А что обо мне подумают?</h3><p>Как отличать реальное событие от своей интерпретации. Практика на наблюдение за своими мыслями и разговор о неловких ситуациях.</p></li>
-          <li class="week"><span class="week-n" aria-hidden="true">3</span><h3>Разрешаю себе попробовать</h3><p>Мой видеоподкаст о публичности и новых начинаниях. Маленький шаг к делу, которое давно интересует: творчество, спорт, учёба, новый маршрут.</p></li>
-          <li class="week"><span class="week-n" aria-hidden="true">4</span><h3>Я попробовала. Что дальше?</h3><p>Моё короткое видео о&nbsp;том, почему не каждое начинание должно стать достижением. Что понравилось, что хочется повторить, и рубрика «Сегодня я решилась».</p></li>
+          <li class="week"><span class="week-n" aria-hidden="true">1</span><h3>«Что в моём багаже?»</h3><p>Вспоминаем важные события, собственные достижения и опыт, который хочется взять с собой.</p></li>
+          <li class="week"><span class="week-n" aria-hidden="true">2</span><h3>«А это точно моя история?»</h3><p>Исследуем привычные убеждения и чужие ожидания с помощью инструментов КПТ.</p></li>
+          <li class="week"><span class="week-n" aria-hidden="true">3</span><h3>«А чего хочется мне?»</h3><p>Прислушиваемся к своим желаниям, интересам и тому, что приносит удовольствие.</p></li>
+          <li class="week"><span class="week-n" aria-hidden="true">4</span><h3>«А если я попробую?»</h3><p>Выбираем небольшую личную смелость и пробуем перейти от размышлений к действию.</p></li>
         </ol>
+        <div class="copy">
+          <p class="gift-h"><b>Подарок участницам первого месяца</b></p>
+          <p class="gift-t"><b>Практика «Мой багаж. Моя история»</b></p>
+          <p class="gift-t">Авторский PDF-дневник с аудиосопровождением:</p>
+          <ul class="gift-list"><li>осмыслить прожитое</li><li>исследовать одно привычное убеждение</li><li>написать начало своей следующей главы</li></ul>
+        </div>
       </div>
 
       <div class="poems brave" id="brave">
-        <h3><span class="script">«Маленькая смелость»</span> <span class="lead">фирменная механика клуба</span></h3>
+        <h3><span class="lead">фирменная механика клуба</span> <span class="script">«Маленькая смелость»</span></h3>
         <div class="copy">
           <p>Каждый месяц ты выбираешь небольшой шаг в рамках общей темы. Это может быть:</p>
         </div>
@@ -389,50 +532,51 @@ h1{font-family:var(--script);font-weight:400;font-size:var(--t);line-height:1.05
           <li>Высказать своё мнение</li><li>Предложить идею</li><li>Познакомиться</li><li>Попробовать новое хобби</li><li>Попросить помощи</li><li>Озвучить свою потребность</li><li>Оставить время для отдыха</li><li>Сделать то, что давно хотелось</li>
         </ul>
         <div class="copy">
-          <p>Ты сама решаешь, насколько маленьким будет этот шаг. Можно ничего не публиковать и не отчитываться.</p>
+          <p><b>Ты сама решаешь, насколько маленьким будет этот шаг.</b> Можно ничего не публиковать и не отчитываться.</p>
           <p><b>Главная ценность&nbsp;— не результат и не соревнование, а новый личный опыт.</b></p>
         </div>
       </div>
 
       <div class="poems" id="poems">
-        <h3><span class="script">«Между строк»</span> <span class="lead">стихи, в которых мы узнаём себя</span></h3>
+        <h3><span class="lead">фирменная механика клуба</span> <span class="script">«Между строк»</span></h3>
         <div class="copy">
-          <p>Стихи в клубе&nbsp;— это ещё один способ лучше услышать и понять себя. Иногда в чужих строках мы узнаём собственные чувства, переживания и мысли, которые раньше не могли сформулировать.</p>
-          <p>Два раза в месяц я буду делиться стихотворениями, авторскими или современных поэтов, и предлагать небольшие практики для саморефлексии.</p>
-          <p>После каждого стихотворения будут 2–3 вопроса, которые помогут посмотреть на собственную жизнь под другим углом. Например: «Что в этих строках откликнулось?», «Где я узнаю себя?», «А чего мне самой сейчас хочется?»</p>
+          <p>Стихи в клубе&nbsp;— это ещё один способ лучше услышать и понять себя. Иногда <b>в чужих строках мы узнаём собственные чувства</b>, переживания и мысли, которые раньше не могли сформулировать.</p>
+          <p><b>Два раза в месяц</b> я буду делиться стихотворениями, авторскими или современных поэтов, и предлагать небольшие практики для саморефлексии.</p>
+          <details class="more"><summary>Читать дальше</summary>
+          <p>После каждого стихотворения будут 2–3 вопроса, которые помогут посмотреть на собственную жизнь под другим углом. Например:</p>
+          <ul class="q-list"><li>«Что в этих строках откликнулось?»</li><li>«Где я узнаю себя?»</li><li>«А чего мне самой сейчас хочется?»</li></ul>
           <p>Желающие смогут поделиться своими мыслями в закрытом чате, обсудить разные взгляды и услышать истории других женщин.</p>
-          <p>Наша цель&nbsp;— не анализировать стихи с литературной точки зрения и не проводить терапию, а через творчество лучше узнавать себя, находить близкие смыслы и создавать пространство для искренних разговоров.</p>
+          <p class="callout">Наша цель&nbsp;— не анализировать стихи с литературной точки зрения и не проводить терапию, а через творчество лучше узнавать себя, находить близкие смыслы и создавать пространство для искренних разговоров.</p></details>
         </div>
       </div>
 
       <div class="calm" id="calm">
-        <h3>Без гонки и обязательных отчётов</h3>
+        <h3>В клубе нет гонки, обязательных заданий и отчётов</h3>
         <div class="copy">
+          <p>Можно приходить с любым настроением и брать из материалов <b>столько, сколько сейчас по силам</b>. Клуб помогает потихоньку возвращаться к себе и начинать с того, что сегодня получается, даже если получилось только заглянуть и почитать.</p>
           <p>Можно быть тихой участницей. Можно не выполнять задания. Можно не делиться личным.</p>
         </div>
         <p class="fine">Клуб не является групповой психотерапией и не заменяет индивидуальную психологическую или медицинскую помощь. В&nbsp;чате действуют правила уважения, бережного общения и личных границ.</p>
       </div>
 
+      <section class="bonus" id="bonus">
+        <p class="bonus-tag">Бонус</p>
+        <p class="gift">Новогодний марафон «Багаж чужих историй»</p>
+        <p>Разбираем чужие установки и собираем свои новые. <b>Бонус получают те, кто присоединится до закрытия набора.</b></p>
+        <p class="deadline">Доступ к продаже клуба закроется 14 декабря, в 23:59 по Москве.</p>
+        <p class="timer-cap">До закрытия набора</p>
+        <div class="timer" aria-live="off">
+          <div><b id="t-d">--</b><span>дней</span></div>
+          <div><b id="t-h">--</b><span>часов</span></div>
+          <div><b id="t-m">--</b><span>минут</span></div>
+          <div><b id="t-s">--</b><span>секунд</span></div>
+        </div>
+      </section>
+
       <p class="anytime">Всё в записи, смотришь, когда удобно. Говорим в чате, когда удобно тебе.</p>
-      <a class="btn btn-red" data-cta="join" href="#join">Присоединиться к клубу</a>
-      <p class="price-note">1&nbsp;490&nbsp;₽ в месяц для первых 50 участниц. Оплата и доступ через Telegram</p>
+      <a class="btn btn-red" data-cta="join" href="#join">Присоединиться за 1&nbsp;990&nbsp;₽</a>
     </section>
 
-    <section class="for" id="for" aria-labelledby="for-h">
-      <h2 class="script" id="for-h">Клуб для тебя, если</h2>
-      <ul class="fw-list">
-        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Привыкла быть сильной и самостоятельной, но хочется больше поддержки</span></li>
-        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Часто ориентируешься на ожидания других</span></li>
-        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Хочешь лучше понимать свои желания</span></li>
-        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Боишься оценки и сомневаешься, когда нужно проявиться</span></li>
-        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Хочешь попробовать новое хобби, занятие или формат общения</span></li>
-        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Чувствуешь, что жизнь состоит в основном из обязанностей</span></li>
-        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Хочешь больше разговоров, впечатлений, знакомств и «своих людей»</span></li>
-        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Любишь психологию, творчество, книги, отношения и живые истории</span></li>
-        <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 13c2 1.6 3.4 3.6 4.4 6C11 12.5 15 8 21 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Не хочешь участвовать в жёстком марафоне с обязательными заданиями</span></li>
-      </ul>
-      <p class="for-note">В клуб можно приходить не только из-за проблемы. Можно прийти из любопытства, желания жить интереснее и найти близкое по духу сообщество.</p>
-    </section>
   </div>
 </div>
 
@@ -449,17 +593,18 @@ h1{font-family:var(--script);font-weight:400;font-size:var(--t);line-height:1.05
     </div>
     <div class="about-text">
     <div class="role">
-      <p>Я автор и ведущая клуба. Придумываю темы, записываю видеоподкасты и короткие обращения, делюсь личными историями, наблюдениями и своим опытом проявленности, творчества, публичности, отношений и жизненных перемен.</p>
-      <p>Я не тот человек, который знает ответы на все вопросы. Я создаю пространство, задаю направление и поддерживаю живой разговор. В профессиональных темах участвуют приглашённые специалисты.</p>
+      <p><b>Давай знакомиться</b></p>
+      <p>Я Лиля, возможно ты знаешь меня по творческому псевдониму Лиа Жэ. Я <b>практикующий психолог, поэт</b>, блогер, предприниматель и просто женщина, которая проходила и проходит через свои жизненные сложности.</p>
+      <p>Мне интересно, как мы думаем, чувствуем, принимаем решения и почему иногда продолжаем действовать привычным образом, даже когда хочется иначе. В психологической работе я использую инструменты когнитивно-поведенческого подхода.</p>
+      <p>Я создала «Между нами», чтобы <b>соединить понятную психологию с обычной жизнью</b>: разговорами, творчеством, смелостью пробовать новое и радостью находить своих людей.</p>
+      <p>Здесь не нужно становиться идеальной версией себя. Мне хочется, чтобы нам было интересно узнавать себя и жить собственную жизнь.</p>
     </div>
     <ul class="reg">
-        <li><b>Психолог, работаю в КПТ</b><span>диплом «Практическая психология», 1&nbsp;300 учебных часов</span></li>
-        <li><b>Магистр педагогического образования</b><span>2017, направление раннего развития детей</span></li>
-        <li><b>Обучаюсь КПТ в Институте SMART</b><span>продолжаю профессиональное обучение в когнитивно-поведенческой терапии</span></li>
-        <li><b>Шесть лет работала с детьми</b><span>изучала развитие и особенности детской психики</span></li>
-        <li><b>Автор сборника стихов</b><span>он продаётся в Ozon, Читай-городе и Буквоеде</span></li>
-        <li><b>Выступаю со своими стихами</b><span>на концертах и вечерах</span></li>
-        <li><b>428 тысяч подписчиков</b><span>читают мои стихи в Instagram</span></li>
+        <li><b>Практикующий психолог</b></li>
+        <li><b>Педагог</b></li>
+        <li><b>Поэт. Автор сборника стихов «Пробуждение»</b></li>
+        <li><b>Артист (более 20 городов и тысячи зрителей)</b></li>
+        <li><b>Блогер с суммарной аудиторией в социальных сетях более 1 млн подписчиков</b></li>
     </ul>
     </div>
   </div>
@@ -470,8 +615,8 @@ h1{font-family:var(--script);font-weight:400;font-size:var(--t);line-height:1.05
   <div class="faq-in">
     <h2 id="faq-h">Вопросы / ответы</h2>
     <div class="faq-list">
-      <details><summary>Сколько стоит клуб?</summary><p>Первые 50 участниц вступают за 1&nbsp;490&nbsp;₽ в месяц, и эта цена остаётся за ними, пока они в клубе. Для всех остальных дальше 1&nbsp;990&nbsp;₽ в месяц. Цена для первых действует, пока есть места.</p></details>
-      <details><summary>Нужно ли быть онлайн в определённое время?</summary><p>Нет. Прямых эфиров нет: всё в записи, смотришь, когда удобно.</p></details>
+      <details><summary>Сколько стоит клуб?</summary><p>Участие стоит <b>1&nbsp;990&nbsp;₽ в месяц</b>.</p></details>
+      <details><summary>Нужно ли быть онлайн в определённое время?</summary><p>Нет. Прямых эфиров нет: <b>всё в записи</b>, смотришь, когда удобно.</p></details>
       <details><summary>Есть ли обязательные задания?</summary><p>Нет. Практики лёгкие, делаешь их в своём темпе. В клубе нет гонки и соревнований.</p></details>
       <details><summary>Как вступить и оплатить?</summary><p>Нажимаешь кнопку, открывается бот в Telegram. Оплата и доступ идут через Telegram.</p></details>
       <details><summary>Где всё проходит?</summary><p>В&nbsp;Telegram. После оплаты бот даст доступ в&nbsp;закрытый клуб: там мои стихи, видеоподкасты, практики и&nbsp;чат.</p></details>
@@ -481,9 +626,28 @@ h1{font-family:var(--script);font-weight:400;font-size:var(--t);line-height:1.05
   </div>
 </section>
 
+<script>
+(function(){
+  var end = new Date('2026-12-14T23:59:59+03:00').getTime();
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function tick(){
+    var left = Math.max(0, end - Date.now());
+    var d = Math.floor(left / 86400000);
+    var h = Math.floor(left % 86400000 / 3600000);
+    var m = Math.floor(left % 3600000 / 60000);
+    var s = Math.floor(left % 60000 / 1000);
+    document.getElementById('t-d').textContent = d;
+    document.getElementById('t-h').textContent = pad(h);
+    document.getElementById('t-m').textContent = pad(m);
+    document.getElementById('t-s').textContent = pad(s);
+    if (!left){ var tm = document.querySelector('.timer'); if (tm) tm.style.display = 'none'; }
+  }
+  tick(); setInterval(tick, 1000);
+})();
+</script>
 <section class="join" id="join" aria-labelledby="final-h">
   <div class="start">
-    <h2 class="script" id="final-h">Можно начать с маленького шага</h2>
+    <h2 class="h-sec" id="final-h">Можно начать с маленького шага</h2>
     <p>Войти в закрытый Telegram-канал, познакомиться с участницами и посмотреть, подходит ли тебе этот формат.</p>
   </div>
   <div class="env">
@@ -492,7 +656,6 @@ h1{font-family:var(--script);font-weight:400;font-size:var(--t);line-height:1.05
     <p class="script env-h" aria-hidden="true">Присоединяйся к&nbsp;клубу</p>
     <a class="oval" data-cta="join" href="#join"><img src="img/m/oval.webp" alt="" loading="lazy" width="520" height="520"><span>Присоединиться</span></a>
   </div>
-  <p class="price-note env-note">Стоимость для первых 50 участниц: 1&nbsp;490&nbsp;₽ в&nbsp;месяц. Дальше 1&nbsp;990&nbsp;₽</p>
 </section>
 </main>
 
@@ -517,8 +680,33 @@ h1{font-family:var(--script);font-weight:400;font-size:var(--t);line-height:1.05
 <a class="btn btn-red sticky" id="sticky" data-cta="join" href="#join">Присоединиться к клубу</a>
 
 <script>
+/* короткие слова, тире и числа не остаются в конце строки */
+(function(){
+  var NB = ' ';
+  var short = /(^|[\s«( ])([А-Яа-яЁё]{1,2}|для|при|над|под|без|или|что|как|все|это)\s+(?=\S)/g;
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(n){
+      var p = n.parentNode;
+      if (!p || /^(SCRIPT|STYLE|TEXTAREA|BUTTON)$/.test(p.nodeName)) return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  var nodes = [], n;
+  while ((n = walker.nextNode())) nodes.push(n);
+  nodes.forEach(function(t){
+    var s = t.nodeValue;
+    s = s.replace(short, '$1$2' + NB).replace(short, '$1$2' + NB);
+    s = s.replace(/\s+([—–])\s/g, NB + '$1 ');
+    s = s.replace(/(\d)\s+(?=[А-Яа-я₽])/g, '$1' + NB);
+    if (s !== t.nodeValue) t.nodeValue = s;
+  });
+})();
+</script>
+
+<script>
 /* ===== Настройки ===== */
 const CONFIG = {
+  payUrl: "https://t.me/tribute/app?startapp=s1f7J",   // оплата клуба (Tribute). Все кнопки «Присоединиться» ведут сюда
   botUsername: "",   // имя Telegram-бота без @. Пока пусто, кнопки ведут к конверту внизу
   // Ссылки. Пока пусто, ссылки остаются заглушками.
   links: { blog: "", ask: "", channel: "", instagram: "", offer: "", privacy: "", requisites: "" }
@@ -528,7 +716,9 @@ const CONFIG = {
   var q = new URLSearchParams(location.search);
   // метка источника попадает в параметр start бота: ?src=ig_story
   var src = (q.get('src') || q.get('utm_content') || 'site').replace(/[^A-Za-z0-9_-]/g,'').slice(0,40) || 'site';
-  if (CONFIG.botUsername){
+  if (CONFIG.payUrl){
+    document.querySelectorAll('[data-cta]').forEach(function(a){ a.href = CONFIG.payUrl; a.rel = 'noopener'; });
+  } else if (CONFIG.botUsername){
     document.querySelectorAll('[data-cta]').forEach(function(a){
       a.href = 'https://t.me/' + encodeURIComponent(CONFIG.botUsername) + '?start=' + ('join_' + src).slice(0,64);
       a.rel = 'noopener';
@@ -546,9 +736,9 @@ const CONFIG = {
     var io = new IntersectionObserver(function(list){
       list.forEach(function(e){ e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
       var hero = document.querySelector('.hero-offer .btn');
-      sticky.classList.toggle('on', !seen.size && hero.getBoundingClientRect().bottom < 0);
+      var mo = document.querySelector('.month'); sticky.classList.toggle('on', !seen.size && mo.getBoundingClientRect().bottom < 0);
     });
-    document.querySelectorAll('.hero-offer .btn, #months .btn, #join, .foot').forEach(function(el){ io.observe(el); });
+    document.querySelectorAll('.hero-offer .btn, #months .btn, .month, #join, .foot').forEach(function(el){ io.observe(el); });
   }
 })();
 </script>
